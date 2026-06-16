@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chord Runner — Test crash menu mobile</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0a0c1c; color: #e8eaf6;
+           min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; padding: 24px; gap: 18px; text-align: center; }
+    h1 { font-size: 1.4rem; margin: 0; }
+    p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; max-width: 440px; margin: 0; }
+    a { display: block; width: 100%; max-width: 440px; padding: 20px; border-radius: 16px;
+        font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+    .red   { background: linear-gradient(135deg,#ff6b6b,#d63031); color: #fff; }
+    .green { background: linear-gradient(135deg,#06d6a0,#04b88a); color: #04130d; }
+    small { color: rgba(255,255,255,0.4); font-size: 0.78rem; max-width: 440px; }
+  </style>
+</head>
+<body>
+  <h1>🎹 Chord Runner — Test crash menu mobile</h1>
+  <p>Apri le due pagine sul telefono e confronta. Guarda il contatore <b>FPS</b> in alto.</p>
+
+  <a class="red" href="crash-test.html">🔴 1) VERSIONE ATTUALE (pesante)<br><small style="color:rgba(0,0,0,.6)">Può freezare / crashare il browser</small></a>
+  <a class="green" href="fixed-test.html">🟢 2) VERSIONE CORRETTA (ottimizzata)<br><small style="color:rgba(0,0,0,.5)">Deve restare fluida</small></a>
+
+  <small>
+    🔴 riproduce il menu demo originale: canvas animato ad alta risoluzione dietro un
+    <code>backdrop-filter: blur(40px)</code> a tutto schermo + filtri grayscale + ~8 animazioni infinite.
+    Questo è ciò che fa crashare il browser su Android/iPhone.<br><br>
+    🟢 stessa identica grafica di base, ma con il fix applicato (overlay opaco, canvas congelato
+    mentre il menu è aperto, niente blur/filtri/animazioni costose su mobile).<br><br>
+    Se la 🔴 crasha/lagga e la 🟢 resta fluida → il fix funziona.
+  </small>
+</body>
+</html>

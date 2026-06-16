@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>🟢 FIXED TEST — Main Menu Demo (optimised)</title>
+  <!-- Identical heavy base… -->
+  <link rel="stylesheet" href="_base.css" />
+  <!-- …then the SAME fix applied to game.html, layered on top. -->
+  <style>
+    /* 1. CRASH FIX: opaque menu, no live full-screen backdrop blur,
+          and freeze the canvas while the menu is open. */
+    #demo-midi-overlay {
+      background: #0a0c1c !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #demo-midi-overlay:not(.hidden) ~ #bg-canvas { display: none !important; }
+    /* (In the real game the canvas is a sibling AFTER the overlay; here it
+        precedes #app, so we also hide it directly while the menu shows.) */
+    body.menu-open #bg-canvas { display: none !important; }
+
+    /* 2. Clean 2-up grid, no tooltip/desc cost on phones */
+    @media (max-width: 600px) {
+      .demo-modes-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+        gap: 10px !important; padding: 10px !important;
+      }
+      .demo-modes-grid .mode-card-desc { display: none !important; }
+      .demo-modes-grid .menu-title { font-size: 0.9rem !important; }
+    }
+
+    /* 3. Kill GPU filters, infinite animations, nested blurs, hover transforms */
+    @media (max-width: 900px) {
+      .mode-col.demo-locked, .mode-col.demo-locked:hover { filter: none !important; opacity: 0.6; }
+      .mode-col:hover { transform: none !important; box-shadow: none !important; }
+      .mode-col:hover .mode-card-banner img { transform: none !important; }
+      .demo-center-label, .demo-lock-badge, .mode-info-btn {
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      }
+      .demo-mp-topbar, .demo-mp-eyebrow::after, .demo-mp-live-dot, .demo-mp-live-ring,
+      .demo-mp-sb-leader .demo-mp-sb-score, .demo-mp-btn, .demo-mp-price-banner::before,
+      .demo-mp-discount-chip { animation: none !important; }
+      .demo-mp-btn { background-position: 0 50% !important; filter: none !important; }
+      .demo-mp-btn:hover { transform: none !important; }
+    }
+
+    /* 4. Honour reduced-motion */
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  </style>
+</head>
+<body class="menu-open">
+  <canvas id="bg-canvas"></canvas>
+  <div id="fps-meter">FPS: …</div>
+  <div id="app"></div>
+  <script src="_app.js"></script>
+  <script src="_shared.js"></script>
+</body>
+</html>
